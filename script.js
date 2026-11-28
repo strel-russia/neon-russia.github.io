@@ -23,6 +23,13 @@ const makeRoleFlags = () => {
 const getUserRole = u => (!u ? ROLES.at(-1) : (ROLES.find(r => u[r.key] === true) || ROLES.at(-1)));
 const safeKey = s => s.toLowerCase().replace(/[.#$\[\]\/]/g, '_');
 
+const isAdminOrAbove = () => {
+	if (!currentUser) return false;
+	const myIdx = ROLES.findIndex(r => r.key === getUserRole(currentUser).key);
+	const adminIdx = ROLES.findIndex(r => r.key === 'admin');
+	return myIdx !== -1 && myIdx <= adminIdx;
+};
+
 
 const seedNodes = {
 	cat_main: { id: 'cat_main', parentId: 'root', title: '⚡ Основной раздел', order: 1 },
